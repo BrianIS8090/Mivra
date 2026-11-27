@@ -23,14 +23,14 @@ describe('appStore', () => {
   });
 
   it('должен иметь значения по умолчанию', () => {
-    const state = useAppStore.getState();
+    const state = useAppStore.getInitialState();
     expect(state.filePath).toBeNull();
     expect(state.content).toBe('');
     expect(state.isDirty).toBe(false);
     expect(state.fontFamily).toBe('Segoe UI Variable');
     expect(state.fontSize).toBe(15);
     expect(state.theme).toBe('system');
-    expect(state.language).toBe('ru');
+    expect(state.language).toBe('en');
     expect(state.editorMode).toBe('visual');
     expect(state.recentFiles).toEqual([]);
     expect(state.enabledPlugins).toEqual(['export-pdf']);
@@ -129,7 +129,7 @@ describe('appStore', () => {
       font_family: 'Georgia',
       font_size: 18,
       theme: 'dark',
-      language: 'en',
+      language: 'ru',
       recent_files: ['test.md'],
       enabled_plugins: ['export-pdf'],
       removed_bundled_plugins: ['document-designer'],
@@ -138,7 +138,7 @@ describe('appStore', () => {
     expect(state.fontFamily).toBe('Georgia');
     expect(state.fontSize).toBe(18);
     expect(state.theme).toBe('dark');
-    expect(state.language).toBe('en');
+    expect(state.language).toBe('ru');
     expect(state.recentFiles).toEqual(['test.md']);
     expect(state.enabledPlugins).toEqual(['export-pdf']);
     expect(state.removedBundledPlugins).toEqual(['export-pdf']);

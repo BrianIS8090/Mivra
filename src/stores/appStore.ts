@@ -19,7 +19,7 @@ export const useAppStore = create<AppState>((set) => ({
   fontFamily: 'Segoe UI Variable',
   fontSize: 15,
   theme: 'system',
-  language: 'ru' as Language,
+  language: 'en' as Language,
   editorMode: 'visual',
   recentFiles: [],
   pageWidth: 816,

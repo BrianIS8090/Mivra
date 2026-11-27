@@ -76,6 +76,10 @@ export function useSettingsOwner() {
   const removedBundledPlugins = useAppStore((s) => s.removedBundledPlugins);
   const updateSettings = useAppStore((s) => s.updateSettings);
 
+  useEffect(() => {
+    document.documentElement.lang = settings.language;
+  }, [settings.language]);
+
   // persist запрещён до завершения первичной загрузки: иначе дефолтный
   // слепок стора перезапишет реальные настройки на диске.
   const [loaded, setLoaded] = useState(false);

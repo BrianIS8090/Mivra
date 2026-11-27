@@ -208,10 +208,9 @@ describe('useFile', () => {
     const state = useAppStore.getState();
     expect(state.filePath).toBeNull();
     expect(state.content).toBe('');
-    // Ошибка уходит в toast с текстом из i18n (язык по умолчанию — ru)
     const toasts = useToastStore.getState().toasts;
     expect(
-      toasts.some((toast) => toast.type === 'error' && toast.message === 'Не удалось открыть файл'),
+      toasts.some((toast) => toast.type === 'error' && toast.message === 'Failed to open file'),
     ).toBe(true);
   });
 

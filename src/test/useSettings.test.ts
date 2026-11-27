@@ -14,6 +14,7 @@ describe('useSettings', () => {
       fontFamily: 'Segoe UI Variable',
       fontSize: 15,
       theme: 'system',
+      language: 'en',
       recentFiles: [],
       enabledPlugins: ['export-pdf'],
       removedBundledPlugins: [],
@@ -62,6 +63,17 @@ describe('useSettings', () => {
     });
 
     expect(useAppStore.getState().fontFamily).toBe('Consolas');
+  });
+
+  it('должен указывать язык интерфейса при запуске и после загрузки настроек', async () => {
+    mockedInvoke.mockResolvedValueOnce({ language: 'ru' });
+    renderHook(() => useSettingsOwner());
+    expect(document.documentElement.lang).toBe('en');
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(document.documentElement.lang).toBe('ru');
   });
 
   it('changeFontSize — должен ограничивать размер от 10 до 32', () => {

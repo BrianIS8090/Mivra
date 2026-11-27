@@ -76,7 +76,7 @@ fn default_theme() -> String {
 }
 
 fn default_language() -> String {
-  "ru".to_string()
+  "en".to_string()
 }
 
 fn default_page_width() -> f32 {
@@ -1896,6 +1896,15 @@ mod tests {
     // окружении keyring недоступен: обращение к нему дало бы secret_not_set.
     let result = super::s3_test_connection(config, Some("secret".to_string())).await;
     assert!(result.is_ok(), "got: {:?}", result);
+  }
+
+  #[test]
+  fn settings_language_defaults_to_english_and_preserves_saved_language() {
+    assert_eq!(super::Settings::default().language, "en");
+    let without_language: super::Settings = serde_json::from_str("{}").unwrap();
+    assert_eq!(without_language.language, "en");
+    let saved: super::Settings = serde_json::from_str(r#"{"language":"ru"}"#).unwrap();
+    assert_eq!(saved.language, "ru");
   }
 
   #[test]
